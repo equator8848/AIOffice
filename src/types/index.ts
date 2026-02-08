@@ -17,6 +17,7 @@ export interface Size {
 export interface ElementProperties {
   color?: string;
   label?: string;
+  icon?: string;  // 自定义图标（主要用于员工）
   canMove?: boolean;  // 控制员工和猫咪是否可以移动
   assignedEmployeeId?: string;  // 办公桌关联的员工ID
   [key: string]: any;

@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import styled from 'styled-components';
 import { useAppDispatch, useAppSelector } from '../hooks';
 import { updateElementProperties, updateElementSize, removeElement } from '../store/officeSlice';
+import { EMPLOYEE_ICON_OPTIONS } from '../constants';
 
 const EditorContainer = styled.div`
   width: 280px;
@@ -171,6 +172,67 @@ const EmptyState = styled.div`
   border: 2px dashed rgba(196, 184, 150, 0.3);
 `;
 
+const IconGrid = styled.div`
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding: 10px;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 6px;
+  border: 2px solid rgba(0, 0, 0, 0.3);
+  max-height: 280px;
+  overflow-y: auto;
+
+  /* 自定义滚动条样式 */
+  &::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 4px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: rgba(244, 228, 193, 0.5);
+    border-radius: 4px;
+
+    &:hover {
+      background: rgba(244, 228, 193, 0.7);
+    }
+  }
+`;
+
+const IconButton = styled.button<{ $isSelected: boolean }>`
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 8px;
+  background: ${props => props.$isSelected
+    ? 'linear-gradient(135deg, #ffd700 0%, #ffed4e 100%)'
+    : '#f4e4c1'};
+  border: 3px solid ${props => props.$isSelected ? '#ffd700' : 'rgba(0, 0, 0, 0.3)'};
+  border-radius: 6px;
+  font-size: 24px;
+  cursor: pointer;
+  transition: all 0.15s ease-out;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: ${props => props.$isSelected
+    ? '0 0 10px rgba(255, 215, 0, 0.5), inset 0 2px 0 rgba(255, 255, 255, 0.3)'
+    : 'inset 0 2px 4px rgba(0, 0, 0, 0.2)'};
+
+  &:hover {
+    transform: scale(1.1);
+    border-color: #ffd700;
+    box-shadow: 0 0 8px rgba(255, 215, 0, 0.4);
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+`;
+
 export const PropertyEditor: React.FC = () => {
   const dispatch = useAppDispatch();
   const selectedElementId = useAppSelector(state => state.office.selectedElementId);
@@ -187,6 +249,7 @@ export const PropertyEditor: React.FC = () => {
   const [height, setHeight] = useState(100);
   const [canMove, setCanMove] = useState(false);
   const [assignedEmployeeId, setAssignedEmployeeId] = useState('');
+  const [icon, setIcon] = useState('');
 
   useEffect(() => {
     if (selectedElement) {
@@ -196,6 +259,7 @@ export const PropertyEditor: React.FC = () => {
       setHeight(selectedElement.size.height);
       setCanMove(selectedElement.properties.canMove === true);
       setAssignedEmployeeId(selectedElement.properties.assignedEmployeeId || '');
+      setIcon(selectedElement.properties.icon || '');
     }
   }, [selectedElement]);
 
@@ -318,6 +382,30 @@ export const PropertyEditor: React.FC = () => {
             />
             允许摸鱼
           </CheckboxLabel>
+        </FormGroup>
+      )}
+
+      {selectedElement.type === 'employee' && (
+        <FormGroup>
+          <Label>图标</Label>
+          <IconGrid>
+            {EMPLOYEE_ICON_OPTIONS.map((iconOption) => (
+              <IconButton
+                key={iconOption}
+                type="button"
+                $isSelected={icon === iconOption}
+                onClick={() => {
+                  setIcon(iconOption);
+                  dispatch(updateElementProperties({
+                    id: selectedElement.id,
+                    properties: { icon: iconOption },
+                  }));
+                }}
+              >
+                {iconOption}
+              </IconButton>
+            ))}
+          </IconGrid>
         </FormGroup>
       )}
 

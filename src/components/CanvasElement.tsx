@@ -214,7 +214,7 @@ export const CanvasElement: React.FC<CanvasElementProps> = ({ element, gridSize,
   };
 
   const displayLabel = element.properties.label || ELEMENT_LABELS[element.type];
-  const icon = ELEMENT_ICONS[element.type];
+  const icon = element.properties.icon || ELEMENT_ICONS[element.type];
 
   return (
     <ElementBox

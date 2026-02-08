@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(conda env:*)",
+      "Bash(where:*)",
+      "Bash(node --version:*)",
+      "Bash(npm --version:*)",
+      "Bash(conda --version:*)",
+      "Bash(powershell:*)",
+      "Bash(conda activate:*)",
+      "Bash(npm create:*)",
+      "Bash(C:UsersEquatorminiforge3envsnodejs-20-17-0npm.cmd create vite@latest ai-office -- --template react)",
+      "Bash(export PATH=\"/c/Users/Equator/miniforge3/envs/nodejs-20-17-0:$PATH\":*)",
+      "Bash(npm install:*)",
+      "Bash(npm run dev:*)",
+      "Bash(npm run build:*)"
+    ]
+  }
+}

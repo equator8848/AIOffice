@@ -1,0 +1,6 @@
+{
+  "env": {
+    "ANTHROPIC_AUTH_TOKEN": "sk-ant-api03-U9g8wlAAULP5M49ezL0wwTbLLcI-j2PS85yuMLNsNjUK6CdgAWhVGBGFInhcafZeg6_MmRETfF0S2DPUms08Ag",
+    "ANTHROPIC_BASE_URL": "https://api.aicodemirror.com/api/claudecode"
+  }
+}
